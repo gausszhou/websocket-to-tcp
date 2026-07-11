@@ -1,4 +1,8 @@
+let count = 0;
 export function analyzeVNCMessage(data, direction) {
+  if (count++ > 10) {
+    return 
+  }
   if (data.length >= 1) {
     const messageType = data[0];
     const directionStr = direction === 'client_to_server' ? 'C->S' : 'S->C';
